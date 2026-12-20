@@ -45,6 +45,14 @@
 
 ## 指令
 
+**在 Windows 上跑之前，先開啟 Python 的 UTF-8 模式**，不然中文的測試輸出會被當成 cp950 讀取，
+規格變異測試會中途出錯（`UnicodeDecodeError`），報表就會寫「規格預期值檢查沒有跑完」。
+這是電腦環境的問題，不是規格或關卡的問題：開 UTF-8 模式就好，不要改 `tools/` 的工具。GitHub 上（Linux）不需要。
+
+```bash
+export PYTHONUTF8=1 PYTHONIOENCODING=utf-8    # Git Bash；PowerShell 用 $env:PYTHONUTF8=1; $env:PYTHONIOENCODING="utf-8"
+```
+
 ```bash
 uv run --group dev ruff check .
 uv run --group dev pytest --cov --cov-report=term --cov-report=json:coverage.json \
