@@ -24,3 +24,5 @@ html[data-lang="en"] .lang-zh { display: none; }
   border: 1px solid var(--md-primary-fg-color); background: transparent; color: var(--md-primary-fg-color); }
 .lang-switch button.active { background: var(--md-primary-fg-color); color: var(--md-primary-bg-color); font-weight: 700; }
 @media screen and (max-width: 76.1875em) { .lang-switch { top: 2.4rem; } }
+/* 練習：提示文字（text 區塊）自動換行，手機上不用左右滑 */
+.md-typeset .prompt pre code { white-space: pre-wrap; word-break: break-word; }

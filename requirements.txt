@@ -3,3 +3,4 @@ mkdocs-material==9.8.2
 pymdown-extensions==13.1.2
 PyYAML==6.0.4
 jieba==0.42.1
+argon2-cffi==25.1.0

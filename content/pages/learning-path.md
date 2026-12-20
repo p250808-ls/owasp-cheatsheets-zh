@@ -96,6 +96,14 @@
 - [ ] [MCP 安全](cheatsheets/MCP_Security_Cheat_Sheet.md)
 - [ ] [用 AI 寫程式的安全注意事項](cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.md)
 
+## 動手練習：用 AI 寫安全程式 { #practice }
+
+讀完第 2、4、8 站之後，就可以挑戰這三個練習，把讀到的知識用在「請 AI 寫程式」上：
+
+- [ ] [練習一：安全的登入功能](exercises/ex1-password.md)（搭配第 2 站）
+- [ ] [練習二：不怕注入的留言板](exercises/ex2-comments.md)（搭配第 4、5 站）
+- [ ] [練習三：請 AI 當資安審查員](exercises/ex3-review.md)（搭配第 7、8 站）
+
 ## 走完之後
 
 - 到[全部文件清單](all.md)挑你工作或興趣相關的語言、框架（例如 Django、React、Node.js）。

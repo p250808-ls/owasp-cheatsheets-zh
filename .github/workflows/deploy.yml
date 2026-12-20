@@ -35,6 +35,8 @@ jobs:
         run: python scripts/check_guides.py
       - name: 檢查全文翻譯（標題結構、程式碼不可被改）
         run: python scripts/check_translations.py
+      - name: 驗證練習的參考答案（安全版要安全、示範的不安全版要真的有漏洞）
+        run: python scripts/verify_exercises.py
       - name: 組合網站內容
         run: python scripts/build_docs.py
       - name: 建置網站

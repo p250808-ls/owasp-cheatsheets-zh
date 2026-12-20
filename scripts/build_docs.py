@@ -223,6 +223,12 @@ title: {title_zh}
         {"首頁": "index.md"},
         {"如何使用本站": "how-to-use.md"},
         {"學習路線": "learning-path.md"},
+        {"🧪 用 AI 寫安全程式（練習）": [
+            {"練習總覽與提示範本": "exercises/index.md"},
+            {"練習一：安全的登入功能": "exercises/ex1-password.md"},
+            {"練習二：不怕注入的留言板": "exercises/ex2-comments.md"},
+            {"練習三：請 AI 當資安審查員": "exercises/ex3-review.md"},
+        ]},
         {"資安名詞表": "glossary.md"},
         {"全部文件清單": "all.md"},
         {"分類": nav_cats},
