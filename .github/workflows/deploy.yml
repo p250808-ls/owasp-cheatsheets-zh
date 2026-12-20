@@ -33,6 +33,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: 檢查中文導讀格式
         run: python scripts/check_guides.py
+      - name: 檢查全文翻譯（標題結構、程式碼不可被改）
+        run: python scripts/check_translations.py
       - name: 組合網站內容
         run: python scripts/build_docs.py
       - name: 建置網站

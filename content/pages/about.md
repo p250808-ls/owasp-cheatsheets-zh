@@ -13,7 +13,7 @@
   [Creative Commons 姓名標示－相同方式分享 4.0（CC BY-SA 4.0）](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant) 授權。
   本站轉載時未修改內容，只把標題層級降一級，以便放在中文導讀之後。
   原始專案：<https://github.com/OWASP/CheatSheetSeries>
-- **中文導讀**：屬於原文的改作，依相同條件以 CC BY-SA 4.0 釋出。
+- **中文導讀**與**中文全文翻譯**：屬於原文的改作，依相同條件以 CC BY-SA 4.0 釋出。全文翻譯由 AI 逐段翻譯，標題結構與程式碼經自動檢查與原文一致，但文字仍可能有誤，以英文原文為準。
 - 圖片素材來自原專案的 `assets/` 資料夾，授權同上。
 
 ## 原文版本

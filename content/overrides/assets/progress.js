@@ -48,7 +48,31 @@
       };
     }
 
-    // 5. 首頁進度條
+    // 5. 原文全文：中文翻譯 / English 切換（記住選擇）
+    const LANG_KEY = "owasp-zh-lang";
+    const applyLang = (lang) => {
+      document.documentElement.dataset.lang = lang;
+      document.querySelectorAll(".lang-switch button").forEach((b) =>
+        b.classList.toggle("active", b.dataset.lang === lang));
+      const hide = new Set([...document.querySelectorAll(lang === "zh" ? ".lang-en [id]" : ".lang-zh [id]")].map((e) => e.id));
+      document.querySelectorAll("a.md-nav__link[href*='#']").forEach((a) => {
+        const href = a.getAttribute("href") || "";
+        const id = decodeURIComponent(href.slice(href.indexOf("#") + 1));
+        const li = a.closest("li");
+        if (li) li.style.display = hide.has(id) ? "none" : "";
+      });
+    };
+    if (document.querySelector(".lang-switch")) {
+      document.querySelectorAll(".lang-switch button").forEach((b) => {
+        b.onclick = () => { localStorage.setItem(LANG_KEY, b.dataset.lang); applyLang(b.dataset.lang); };
+      });
+      // 從網址錨點進來時，自動切到該錨點所在的語言
+      const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      const fromHash = target && (target.closest(".lang-en") ? "en" : target.closest(".lang-zh") ? "zh" : null);
+      applyLang(fromHash || localStorage.getItem(LANG_KEY) || "zh");
+    }
+
+    // 6. 首頁進度條
     const box = document.getElementById("progress-box");
     if (box) {
       const total = Number(box.dataset.total || 0);

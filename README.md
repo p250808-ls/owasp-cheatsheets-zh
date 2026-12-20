@@ -10,6 +10,8 @@
 | 位置 | 內容 |
 |---|---|
 | `content/guides/` | 每份 Cheat Sheet 的中文導讀（檔名與原文相同） |
+| `content/translations/` | 每份 Cheat Sheet 的中文全文翻譯（規範見 `content/TRANSLATION.md`） |
+| `scripts/check_translations.py` | 檢查翻譯有沒有缺、標題結構與程式碼是否和原文一致 |
 | `content/pages/` | 首頁、學習路線、名詞表等中文頁面 |
 | `content/STYLE.md` | 中文導讀的寫作規範 |
 | `content/overrides/assets/` | 網站樣式與「學習進度」功能 |
@@ -20,7 +22,7 @@
 
 ## 自動部署
 
-推送到 `main` 後，GitHub Actions 會：下載固定版本原文 → 檢查導讀 → 組合 → 建置 → 發佈到 GitHub Pages。
+推送到 `main` 後，GitHub Actions 會：下載固定版本原文 → 檢查導讀與翻譯 → 組合 → 建置 → 發佈到 GitHub Pages。
 開 PR 時只會檢查與建置，不會發佈。
 
 ## 在自己電腦上預覽
