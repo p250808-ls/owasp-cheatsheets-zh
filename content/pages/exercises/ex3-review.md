@@ -125,7 +125,7 @@
 
 ---
 
-## 🎓 完成三個練習之後
+## 🎓 完成前三個練習之後
 
 你已經養成用 AI 寫安全程式的基本功：
 
@@ -140,3 +140,5 @@
 想繼續進階，可以讀：[AI Agent 安全](../cheatsheets/AI_Agent_Security_Cheat_Sheet.md)、
 [LLM 提示注入防護](../cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.md)、
 [MCP 安全](../cheatsheets/MCP_Security_Cheat_Sheet.md)。
+
+[➡️ 最後一題：練習四（總結）走完五道資安關卡](ex4-lifecycle.md)

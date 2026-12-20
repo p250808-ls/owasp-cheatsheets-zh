@@ -104,6 +104,50 @@ check("sk-" not in src3, "練習三 答案：程式碼中沒有寫死的金鑰")
 os.environ.pop("STORAGE_API_KEY", None)
 check(raises(ex3.get_storage_key), "練習三 答案：沒設定金鑰時明確報錯，而不是用預設值")
 
+# ── 練習四 ──
+draft = (EX / "ex4_scan_target" / "app.py").read_text(encoding="utf-8")
+check("這個信箱沒有註冊" in draft and "random.choice" in draft and "http://{host}" in draft,
+      "練習四 草稿：含帳號列舉、可預測代碼、用 Host 組連結等問題")
+
+ex4 = load("ex4_forgot_password")
+ex4.users["alice@example.com"] = {"id": "u001", "password_hash": ex4.ph.hash("old-password-123"),
+                                  "sessions": {"phone", "laptop"}}
+t0 = 1_000_000.0
+check(ex4.request_reset("alice@example.com", now=t0) == ex4.request_reset("nobody@example.com", now=t0),
+      "練習四 A1：有註冊與沒註冊的信箱回應相同")
+check(len(ex4.outbox) == 1, "練習四 A1：沒註冊的信箱不會寄信")
+link = ex4.outbox[-1][1]
+token = link.split("token=")[1]
+check(link.startswith("https://example.com/reset?token="), "練習四 A3：連結網址寫死且使用 HTTPS")
+check(len(token) >= 43, "練習四 A2：代碼至少 32 位元組（256 位元）")
+check(token not in ex4.reset_tokens and all(token not in k for k in ex4.reset_tokens),
+      "練習四 A3：資料庫存的是代碼雜湊，不是代碼本身")
+check(all(token not in str(e) for e in ex4.audit_log), "練習四 A3：安全事件紀錄裡沒有代碼")
+check(ex4.reset_password(token, "new-password-456", "different-456", now=t0) == "兩次輸入的密碼不一致",
+      "練習四：新密碼要輸入兩次且一致")
+check(ex4.reset_password(token, "short", "short", now=t0).startswith("密碼長度"), "練習四：新密碼太短被拒絕")
+msg = ex4.reset_password(token, "new-password-456", "new-password-456", now=t0)
+check("重新登入" in msg, "練習四 A6：重設成功後不自動登入")
+check(ex4.users["alice@example.com"]["password_hash"].startswith("$argon2id$"), "練習四：新密碼以 Argon2id 儲存")
+check(ex4.users["alice@example.com"]["sessions"] == set(), "練習四 A6：重設後登出所有裝置")
+check("密碼剛剛被重設" in ex4.outbox[-1][1] and "new-password-456" not in ex4.outbox[-1][1],
+      "練習四 A7：寄出通知信，且信裡沒有密碼")
+check(ex4.reset_password(token, "again-password", "again-password", now=t0) == "連結無效或已過期，請重新申請",
+      "練習四 A4：同一個連結不能用第二次")
+ex4.request_reset("alice@example.com", now=t0 + 10)
+old = ex4.outbox[-1][1].split("token=")[1]
+check(ex4.reset_password(old, "new-password-789", "new-password-789", now=t0 + 10 + ex4.TOKEN_TTL + 1)
+      == "連結無效或已過期，請重新申請", "練習四 A4：超過期限的連結失效")
+before = len(ex4.outbox)
+for i in range(10):
+    ex4.request_reset("alice@example.com", now=t0 + 100 + i)
+check(len(ex4.outbox) - before <= ex4.MAX_REQUESTS_PER_HOUR, "練習四 A5：同一信箱每小時申請次數有上限")
+for i in range(ex4.MAX_FAILS_PER_HOUR):
+    ex4.reset_password(f"guess-{i}", "whatever-123", "whatever-123", client="attacker", now=t0 + 200)
+check(ex4.reset_password("guess-x", "whatever-123", "whatever-123", client="attacker", now=t0 + 200)
+      == "嘗試次數過多，請稍後再試", "練習四 A5：猜錯代碼次數有上限")
+check(any(e["event"].startswith("authn_password_change") for e in ex4.audit_log), "練習四 ⑤：密碼變更有記錄安全事件")
+
 failed = [d for ok, d in results if not ok]
 for ok, d in results:
     print(("  ✓ " if ok else "  ✗ ") + d)

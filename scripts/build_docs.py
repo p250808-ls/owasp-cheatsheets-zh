@@ -228,6 +228,7 @@ title: {title_zh}
             {"練習一：安全的登入功能": "exercises/ex1-password.md"},
             {"練習二：不怕注入的留言板": "exercises/ex2-comments.md"},
             {"練習三：請 AI 當資安審查員": "exercises/ex3-review.md"},
+            {"練習四（總結）：走完五道資安關卡": "exercises/ex4-lifecycle.md"},
         ]},
         {"資安名詞表": "glossary.md"},
         {"全部文件清單": "all.md"},
