@@ -1,0 +1,67 @@
+site_name: OWASP 資安備忘錄中文學習站
+site_description: 以 OWASP Cheat Sheet Series 為教材的繁體中文資安自學網站：每份文件都有白話導讀、例子與檢查清單。
+site_url: https://p250808-ls.github.io/owasp-cheatsheets-zh/
+repo_name: owasp-cheatsheets-zh
+repo_url: https://github.com/p250808-ls/owasp-cheatsheets-zh
+edit_uri: ""
+copyright: 教材原文 © OWASP Cheat Sheet Series Team，依 CC BY-SA 4.0 授權；中文導讀同樣以 CC BY-SA 4.0 釋出。
+use_directory_urls: false
+
+theme:
+  name: material
+  language: zh-TW
+  features:
+    - navigation.instant
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: 切換到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: 切換到淺色模式
+  icon:
+    logo: material/shield-lock-outline
+  favicon: assets/WebSite_Favicon.png
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+
+extra_css:
+  - site-assets/extra.css
+extra_javascript:
+  - site-assets/progress.js
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - sane_lists
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+      clickable_checkbox: true
+  - toc:
+      permalink: true
+      toc_depth: 3

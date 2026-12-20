@@ -1,0 +1,5 @@
+mkdocs==1.6.1
+mkdocs-material==9.8.2
+pymdown-extensions==13.1.2
+PyYAML==6.0.4
+jieba==0.42.1

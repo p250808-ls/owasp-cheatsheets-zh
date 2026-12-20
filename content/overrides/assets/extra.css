@@ -1,0 +1,17 @@
+.md-typeset h1 { font-weight: 700; margin-bottom: .4em; }
+.sheet-meta { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; margin: -.4em 0 1.4em; }
+.sheet-meta .en-title { color: var(--md-default-fg-color--light); font-size: .85em; margin-right: .4em; }
+.badge { display: inline-block; padding: .1em .7em; border-radius: 1em; font-size: .75em;
+  background: var(--md-code-bg-color); color: var(--md-default-fg-color) !important; }
+.read-toggle { cursor: pointer; border: 1px solid var(--md-primary-fg-color); border-radius: 1em;
+  padding: .1em .8em; font-size: .75em; background: transparent; color: var(--md-primary-fg-color); }
+.read-toggle.done { background: var(--md-primary-fg-color); color: var(--md-primary-bg-color); }
+.md-typeset table:not([class]) { font-size: .72rem; }
+.md-typeset small { color: var(--md-default-fg-color--light); }
+#sheet-filter { width: 100%; padding: .6em .8em; font-size: .85rem; border-radius: .4em;
+  border: 1px solid var(--md-default-fg-color--lighter); background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color); }
+.is-read::after { content: " ✅"; }
+.progress-box { padding: .8em 1em; border-radius: .5em; background: var(--md-code-bg-color); margin: 1em 0; }
+.progress-bar { height: .6em; border-radius: .3em; background: var(--md-default-fg-color--lightest); overflow: hidden; margin-top: .4em; }
+.progress-bar > div { height: 100%; background: var(--md-primary-fg-color); }

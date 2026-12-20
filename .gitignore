@@ -1,0 +1,7 @@
+upstream/
+docs/
+site/
+.venv/
+__pycache__/
+mkdocs.yml
+.claude/
