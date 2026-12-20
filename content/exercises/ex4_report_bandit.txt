@@ -1,0 +1,8 @@
+$ bandit ex4_scan_target/app.py
+第 7 行  B105  嚴重度:LOW  Possible hardcoded password: 'Summer2026!mail'
+第 12 行  B311  嚴重度:LOW  Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+第 16 行  B608  嚴重度:MEDIUM  Possible SQL injection vector through string-based query construction.
+第 20 行  B608  嚴重度:MEDIUM  Possible SQL injection vector through string-based query construction.
+第 30 行  B608  嚴重度:MEDIUM  Possible SQL injection vector through string-based query construction.
+第 33 行  B324  嚴重度:HIGH  Use of weak MD5 hash for security. Consider usedforsecurity=False
+第 34 行  B608  嚴重度:MEDIUM  Possible SQL injection vector through string-based query construction.

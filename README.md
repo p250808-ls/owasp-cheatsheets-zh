@@ -12,6 +12,8 @@
 | `content/guides/` | 每份 Cheat Sheet 的中文導讀（檔名與原文相同） |
 | `content/translations/` | 每份 Cheat Sheet 的中文全文翻譯（規範見 `content/TRANSLATION.md`） |
 | `scripts/check_translations.py` | 檢查翻譯有沒有缺、標題結構與程式碼是否和原文一致 |
+| `content/exercises/` | 「用 AI 寫安全程式」練習的範例與參考答案程式（網頁直接引用） |
+| `scripts/verify_exercises.py` | 實際執行參考答案，確認安全版真的安全、示範的不安全版真的有漏洞 |
 | `content/pages/` | 首頁、學習路線、名詞表等中文頁面 |
 | `content/STYLE.md` | 中文導讀的寫作規範 |
 | `content/overrides/assets/` | 網站樣式與「學習進度」功能 |
