@@ -34,7 +34,7 @@ def structure(text: str) -> tuple[list[int], list[str]]:
                 heads.append(len(h.group(1)))
         else:
             if m and line.strip().startswith(fence[0] * 3) and line.strip().strip(fence[0]) == "":
-                blocks.append("\n".join(l.rstrip() for l in buf).strip())
+                blocks.append("\n".join(line_.rstrip() for line_ in buf).strip())
                 fence = None
             else:
                 buf.append(line)
@@ -62,20 +62,21 @@ def check(name: str) -> list[str]:
     out = []
     if eh != zh:
         out.append(f"{name}：標題結構不同（原文 {len(eh)} 個，翻譯 {len(zh)} 個）")
-        for i, (a, b) in enumerate(zip(eh, zh)):
+        for i, (a, b) in enumerate(zip(eh, zh, strict=False)):
             if a != b:
                 out.append(f"    第 {i + 1} 個標題層級不同：原文 {'#' * a}，翻譯 {'#' * b}")
                 break
     # 標題不可原封不動保留英文句子（第一個 H1 網站不顯示；單一名詞如標頭名稱可保留）
     et, zt = heading_texts(src.read_text(encoding="utf-8")), heading_texts(dst.read_text(encoding="utf-8"))
-    same = [e for i, (e, z) in enumerate(zip(et, zt)) if i > 0 and e == z and len(re.findall(r"[A-Za-z]{2,}", e)) >= 3
+    same = [e for i, (e, z) in enumerate(zip(et, zt, strict=False))
+            if i > 0 and e == z and len(re.findall(r"[A-Za-z]{2,}", e)) >= 3
             and len(e.split()) >= 3]
     if same:
         out.append(f"{name}：有 {len(same)} 個標題沒有翻譯，例如「{same[0]}」")
     if len(eb) != len(zb):
         out.append(f"{name}：程式碼區塊數量不同（原文 {len(eb)}，翻譯 {len(zb)}）")
     else:
-        for i, (a, b) in enumerate(zip(eb, zb)):
+        for i, (a, b) in enumerate(zip(eb, zb, strict=True)):
             if a != b:
                 out.append(f"{name}：第 {i + 1} 個程式碼區塊內容被改動")
     if len(dst.read_text(encoding="utf-8")) < len(src.read_text(encoding="utf-8")) * 0.25:

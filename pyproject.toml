@@ -1,0 +1,52 @@
+[project]
+name = "owasp-cheatsheets-zh"
+version = "0.1.0"
+description = "OWASP 資安備忘錄中文學習站（含 AI 開發守門員）"
+requires-python = ">=3.12"
+dependencies = [
+    # 網站建置與練習驗證用（和 requirements.txt 一致；自動部署照 requirements.txt 安裝）
+    "mkdocs==1.6.1",
+    "mkdocs-material==9.8.2",
+    "pymdown-extensions==13.1.2",
+    "PyYAML==6.0.4",
+    "jieba==0.42.1",
+    "argon2-cffi==25.1.0",
+    "bandit==1.8.6",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-bdd>=8",        # 讓中文 .feature 規格直接變成測試
+    "pytest-cov>=6",        # 覆蓋率
+    "ruff>=0.8",            # 靜態檢查
+]
+mutation = ["mutmut>=3"]    # 變異測試
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+disable_test_id_escaping_and_forfeit_all_rights_to_community_support = true
+
+[tool.coverage.run]
+source = ["app"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.mutmut]
+source_paths = ["app/"]
+pytest_add_cli_args_test_selection = ["tests/"]
+also_copy = ["specs/"]
+
+[tool.uv]
+package = false
