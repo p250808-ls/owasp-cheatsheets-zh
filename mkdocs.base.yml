@@ -38,6 +38,9 @@ theme:
     logo: material/shield-lock-outline
   favicon: assets/WebSite_Favicon.png
 
+hooks:
+  - scripts/hooks.py
+
 plugins:
   - search:
       lang:

@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import yaml
+from markdown.extensions.toc import slugify as toc_slugify
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -40,7 +41,7 @@ LEVELS = ["入門", "中級", "進階"]
 LEVEL_BADGE = {"入門": "🟢 入門", "中級": "🟡 中級", "進階": "🔴 進階"}
 
 FM_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.S)
-FENCE_RE = re.compile(r"^\s*(```|~~~)")
+FENCE_RE = re.compile(r"^\s*(```|~~~)(?!.*\1)")  # 同一行開又關的不算程式碼區塊
 
 
 def parse_front_matter(text: str) -> tuple[dict, str]:
@@ -68,6 +69,37 @@ def demote_headings(md: str) -> tuple[str, str]:
     return "\n".join(out), title
 
 
+def plain_heading(text: str) -> str:
+    text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"<[^>]+>", "", text)
+    return re.sub(r"[`*]", "", text).strip()
+
+
+def add_heading_ids(md: str, prefix: str, slugs: list[str] | None = None) -> tuple[str, list[str]]:
+    """幫每個標題加上明確的 id。英文用原本的 slug；中文用 prefix + 對應英文 slug。"""
+    out, made, used, in_fence, i = [], [], set(), False, 0
+    for line in md.splitlines():
+        if FENCE_RE.match(line):
+            in_fence = not in_fence
+        elif not in_fence:
+            m = re.match(r"^(#{1,6})\s+(.*?)\s*#*\s*$", line)
+            if m:
+                if slugs is None:
+                    base = toc_slugify(plain_heading(m.group(2)), "-") or "section"
+                    slug, n = base, 0
+                    while slug in used:
+                        n += 1
+                        slug = f"{base}_{n}"
+                    used.add(slug)
+                else:
+                    slug = slugs[i] if i < len(slugs) else f"s{i}"
+                    i += 1
+                made.append(slug)
+                line = f"{m.group(1)} {m.group(2)} {{ #{prefix}{slug} }}"
+        out.append(line)
+    return "\n".join(out), made
+
+
 def main() -> None:
     sheets_dir = UPSTREAM / "cheatsheets"
     if not sheets_dir.is_dir():
@@ -82,7 +114,7 @@ def main() -> None:
     (DOCS / "categories").mkdir()
 
     commit = (ROOT / "UPSTREAM_COMMIT").read_text().strip() if (ROOT / "UPSTREAM_COMMIT").exists() else "master"
-    entries, missing = [], []
+    entries, missing, missing_trans = [], [], []
 
     for src in sorted(sheets_dir.glob("*.md")):
         name = src.name
@@ -98,6 +130,29 @@ def main() -> None:
         title_zh = meta.get("title_zh") or en_title
         summary = meta.get("summary", "")
         entries.append(dict(file=name, en=en_title, zh=title_zh, cat=cat, level=level, summary=summary))
+
+        original, en_slugs = add_heading_ids(original, "")
+        trans_path = CONTENT / "translations" / name
+        if trans_path.exists():
+            zh_text, _ = demote_headings(trans_path.read_text(encoding="utf-8"))
+            zh_text, _ = add_heading_ids(zh_text, "zh-", en_slugs)
+            slug_set = set(en_slugs)
+            zh_text = re.sub(r"\]\(#([^)\s]+)\)",
+                             lambda m: f"](#zh-{m.group(1)})" if m.group(1) in slug_set else m.group(0), zh_text)
+            body = (
+                '<div class="lang-switch">'
+                '<button data-lang="zh">中文翻譯</button><button data-lang="en">English 原文</button></div>\n\n'
+                # 用註解當記號，網頁產生後再由 scripts/hooks.py 換成 <div>（避免 md_in_html 吞掉含 HTML 範例的內容）
+                f'<!--lang-zh-start-->\n\n{zh_text.strip()}\n\n<!--lang-zh-end-->\n\n'
+                f'<!--lang-en-start-->\n\n{original.strip()}\n\n<!--lang-en-end-->'
+            )
+            note = ("下方可切換「中文翻譯」與「English 原文」（會記住你的選擇）。中文翻譯由 AI 依原文逐段翻譯，"
+                    "如有出入請以英文原文為準。")
+            missing_trans.append(None)
+        else:
+            body = original.strip()
+            note = "這份的中文全文翻譯還沒完成，以下是英文原文。"
+            missing_trans.append(name)
 
         page = f"""---
 title: {title_zh}
@@ -115,14 +170,15 @@ title: {title_zh}
 
 ---
 
-## 📄 英文原文
+## 📄 原文全文 {{ #full-text }}
 
 !!! info "關於原文"
-    以下是 OWASP Cheat Sheet Series 的英文原文，依 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 授權轉載，未經修改（僅調整標題層級）。
+    {note}
+    英文原文依 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 授權轉載，內容未修改（僅調整標題層級）。
     原始頁面：<https://cheatsheetseries.owasp.org/cheatsheets/{name.replace('.md', '.html')}>
     原始檔案：<https://github.com/OWASP/CheatSheetSeries/blob/{commit}/cheatsheets/{name}>
 
-{original.strip()}
+{body}
 """
         (DOCS / "cheatsheets" / name).write_text(page, encoding="utf-8")
 
@@ -182,7 +238,8 @@ title: {title_zh}
             t = t.replace("{{TOTAL}}", str(len(entries))).replace("{{UPSTREAM}}", commit)
             p.write_text(t, encoding="utf-8")
 
-    print(f"完成：{len(entries)} 份文件，缺中文導讀 {len(missing)} 份")
+    no_trans = [n for n in missing_trans if n]
+    print(f"完成：{len(entries)} 份文件，缺中文導讀 {len(missing)} 份，缺全文翻譯 {len(no_trans)} 份")
     for m in missing:
         print("  缺：", m)
 

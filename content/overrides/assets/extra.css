@@ -15,3 +15,12 @@
 .progress-box { padding: .8em 1em; border-radius: .5em; background: var(--md-code-bg-color); margin: 1em 0; }
 .progress-bar { height: .6em; border-radius: .3em; background: var(--md-default-fg-color--lightest); overflow: hidden; margin-top: .4em; }
 .progress-bar > div { height: 100%; background: var(--md-primary-fg-color); }
+/* 原文全文：中英切換 */
+html:not([data-lang="en"]) .lang-en { display: none; }
+html[data-lang="en"] .lang-zh { display: none; }
+.lang-switch { position: sticky; top: 3.2rem; z-index: 3; display: flex; gap: .4em; padding: .5em 0;
+  background: var(--md-default-bg-color); margin: .5em 0 1em; }
+.lang-switch button { flex: 1; max-width: 12em; cursor: pointer; padding: .45em .8em; border-radius: 2em; font-size: .8rem;
+  border: 1px solid var(--md-primary-fg-color); background: transparent; color: var(--md-primary-fg-color); }
+.lang-switch button.active { background: var(--md-primary-fg-color); color: var(--md-primary-bg-color); font-weight: 700; }
+@media screen and (max-width: 76.1875em) { .lang-switch { top: 2.4rem; } }
