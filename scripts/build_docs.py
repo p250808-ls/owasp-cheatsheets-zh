@@ -138,7 +138,7 @@ def main() -> None:
             zh_text, _ = add_heading_ids(zh_text, "zh-", en_slugs)
             slug_set = set(en_slugs)
             zh_text = re.sub(r"\]\(#([^)\s]+)\)",
-                             lambda m: f"](#zh-{m.group(1)})" if m.group(1) in slug_set else m.group(0), zh_text)
+                             lambda m, s=slug_set: f"](#zh-{m.group(1)})" if m.group(1) in s else m.group(0), zh_text)
             body = (
                 '<div class="lang-switch">'
                 '<button data-lang="zh">中文翻譯</button><button data-lang="en">English 原文</button></div>\n\n'
@@ -184,12 +184,14 @@ title: {title_zh}
 
     # 分類頁與全部清單
     def table(items: list[dict], prefix: str, with_cat: bool = False) -> str:
-        head = "| 主題 | 難度 | " + ("分類 | " if with_cat else "") + "說明 |\n|---|---|" + ("---|" if with_cat else "") + "---|\n"
+        head = ("| 主題 | 難度 | " + ("分類 | " if with_cat else "") + "說明 |\n"
+                "|---|---|" + ("---|" if with_cat else "") + "---|\n")
         rows = []
         for e in items:
             cat_cell = f"{CAT_NAME[e['cat']]} | " if with_cat else ""
             rows.append(
-                f"| [{e['zh']}]({prefix}{e['file']})<br><small>{e['en']}</small> | {LEVEL_BADGE[e['level']]} | {cat_cell}{e['summary']} |"
+                f"| [{e['zh']}]({prefix}{e['file']})<br><small>{e['en']}</small> "
+                f"| {LEVEL_BADGE[e['level']]} | {cat_cell}{e['summary']} |"
             )
         return head + "\n".join(rows) + "\n"
 

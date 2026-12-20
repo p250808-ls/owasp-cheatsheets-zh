@@ -4,5 +4,18 @@ site/
 .venv/
 __pycache__/
 mkdocs.yml
-.claude/
 uploads/
+# Claude Code：守門員（.claude/hooks、.claude/settings.json）要上傳；個人設定不上傳
+.claude/settings.local.json
+.claude/launch.json
+# 守門員起手包的測試報表與暫存
+.pytest_cache/
+*.pyc
+mutants/
+spec-mutants/
+spec-mutation.json
+.coverage
+coverage.json
+report.json
+report.xml
+report.md
